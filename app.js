@@ -26,8 +26,10 @@ function formatWorkshop(date, zone, withZone = true) {
 
 if (typeof document !== 'undefined') {
   const workshop = nextWorkshop();
-  document.querySelector('#event-ist').textContent = `📅 ${formatWorkshop(workshop, 'Asia/Kolkata', false)} IST`;
-  document.querySelector('#event-us').textContent = `🇺🇸 ET: ${formatWorkshop(workshop, 'America/New_York')} · CT: ${formatWorkshop(workshop, 'America/Chicago')} · PT: ${formatWorkshop(workshop, 'America/Los_Angeles')}`;
+  document.querySelector('#event-ist').textContent = `📅 IST — ${formatWorkshop(workshop, 'Asia/Kolkata', false)} IST`;
+  document.querySelector('#event-et').textContent = `🇺🇸 Eastern — ${formatWorkshop(workshop, 'America/New_York')}`;
+  document.querySelector('#event-ct').textContent = `Central — ${formatWorkshop(workshop, 'America/Chicago')}`;
+  document.querySelector('#event-pt').textContent = `Pacific — ${formatWorkshop(workshop, 'America/Los_Angeles')}`;
 
   const countdown = document.querySelector('#countdown');
   let seconds = 14 * 60 + 11;
